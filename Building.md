@@ -16,7 +16,8 @@ sudo pacman -S --needed gtk4 glib2 wayland gstreamer gst-plugins-base dav1d \
 ```
 
 The default build also needs `webkitgtk-6.0` and `poppler-glib` for rich
-previews. Optional runtime tools (pandoc, LibreOffice, git, ffmpeg, zoxide and
+previews; `cargo xtask build --lean` and `cargo xtask install --lean` build
+`drake` without them (`--no-default-features --features gui,git`). Optional runtime tools (pandoc, LibreOffice, git, ffmpeg, zoxide and
 others) are detected at runtime; [[Install]] lists them and what each enables.
 
 ```sh
@@ -35,10 +36,10 @@ cargo xtask build
 | `cargo xtask test-wayland [filter]` | Real windows in a private headless Sway; an argument selects a suite or filters test names |
 | `cargo xtask lint` | `cargo fmt --check`, then clippy with warnings as errors (also with the test and perf features) |
 | `cargo xtask fmt` | Formats every crate |
-| `cargo xtask build` | Release build of `drake`, `drake-fsio`, `draked` and `drake-mcp`; fails if any binary but `drake` links a GUI library |
-| `cargo xtask install` | `build`, then installs `drake`, `drake-fsio`, the desktop entry, icon, FileManager1 D-Bus service and themes into `~/.local` |
+| `cargo xtask build [--lean]` | Release build of `drake`, `drake-fsio`, `draked` and `drake-mcp`; fails if any binary but `drake` links a GUI library. `--lean` builds `drake` with the features `gui,git` only |
+| `cargo xtask install [--lean]` | `build` (with `--lean` as given), then installs `drake`, `drake-fsio`, the desktop entry, icon, FileManager1 D-Bus service and themes into `~/.local` |
 | `cargo xtask uninstall` | Removes what `install` put in place; configuration and themes stay |
-| `cargo xtask install-daemon` | `install`, then `draked`, `drake-mcp` and the `draked` systemd user service; restarts the daemon |
+| `cargo xtask install-daemon [--lean]` | `install`, then `draked`, `drake-mcp` and the `draked` systemd user service; restarts the daemon |
 | `cargo xtask uninstall-daemon` | Stops and disables the service and removes `draked` and `drake-mcp` |
 | `cargo xtask config` | Writes the documented `drake.toml` template unless a configuration exists |
 | `cargo xtask deny` | `cargo deny check advisories bans licenses sources` (needs `cargo-deny`) |

@@ -140,7 +140,7 @@ in effect.
 | --- | --- |
 | `~/.config/drake/drake.toml` | Your settings (never written by Drake) |
 | `~/.config/drake/themes/*.toml` | Colour themes; `cargo xtask install` adds the shipped ones without overwriting yours |
-| `~/.config/drake/bookmarks` | Your sidebar favorites |
+| `$XDG_CONFIG_HOME/drake/bookmarks` (`~/.config/drake/`) | Your sidebar favorites, beside `drake.toml` |
 | `$XDG_DATA_HOME/drake/drake.db` (`~/.local/share/drake/`) | Remembered state: sort order per folder, column widths, preview width, shelf height, cached Info values |
 | `$XDG_DATA_HOME/drake/jobs/` | Journals of running operations, for recovery after a crash |
 | `$XDG_STATE_HOME/drake/shelf` (`~/.local/state/drake/`) | The staging shelf |

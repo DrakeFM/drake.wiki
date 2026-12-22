@@ -91,7 +91,8 @@ The sidebar lists:
   context menu, or **Pin This Folder to Favorites** from the open folder's menu, or
   drag a folder into the gap between favorites. Drag favorites to reorder them;
   remove one with **Remove from Favorites** in its context menu. Favorites are
-  stored in `~/.config/drake/bookmarks`.
+  stored in `$XDG_CONFIG_HOME/drake/bookmarks` (normally
+  `~/.config/drake/bookmarks`), beside `drake.toml`.
 - **Trash.** Dropping files on Trash moves them to the trash.
 
 A favorite whose folder has gone missing is hidden only once Drake has confirmed

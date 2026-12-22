@@ -73,6 +73,23 @@ closed window and everything it built are freed) and `window_sockets`.
 The task builds `target/release/drake` with `test-hooks`; launch nothing from
 `target/release` afterwards without rebuilding.
 
+Each drake under test runs with `XDG_RUNTIME_DIR`, `XDG_CONFIG_HOME` and the other
+base folders inside its evidence folder. It inherits `DBUS_SESSION_BUS_ADDRESS`,
+but a test window cannot end up in a running Drake: Drake registers as a
+`NON_UNIQUE` GApplication, so no instance claims the application id on the bus
+or hands its command line to another. The scenarios that own
+`org.freedesktop.FileManager1` (`window_identity`, `live_window_cycles`,
+`graceful_stop`) start a private `dbus-daemon` first.
+
+When a window's socket cannot be bound (for example because the evidence path
+makes `$XDG_RUNTIME_DIR/drake/window-….sock` longer than the 107 bytes a Unix
+socket takes), the harness stops waiting and reports the log line instead of
+timing out on "real window sockets"; the window says so in its status bar.
+
+A step that clicks at coordinates derived from widget geometry first sets the
+window to a fixed floating size (`Run::set_window_size`, as the screenshot steps
+do), so its clicks do not depend on how large Sway tiles the window.
+
 ## Evidence
 
 Source inspection, an automated assertion, a screenshot and a person's

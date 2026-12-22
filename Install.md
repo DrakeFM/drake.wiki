@@ -7,11 +7,14 @@ between releases.
 
 ## Requirements
 
-You need a Rust toolchain and GTK 4. On Arch Linux:
+You need a Rust toolchain and GTK 4. The default build also links WebKitGTK and
+poppler-glib (the `preview-rich` feature); see
+[Building without WebKitGTK and poppler](#building-without-webkitgtk-and-poppler)
+for a build without them. On Arch Linux:
 
 ```sh
 sudo pacman -S --needed gtk4 glib2 wayland gstreamer gst-plugins-base dav1d \
-                        rust pkgconf base-devel
+                        webkitgtk-6.0 poppler-glib rust pkgconf base-devel
 ```
 
 ## Build and install
@@ -45,20 +48,18 @@ Make sure `~/.local/bin` is on your `PATH`.
 
 ## Optional runtime tools
 
-Rich previews and the rest of the integrations use these. Each is detected when it
+The rest of the previews and integrations use these. Each is detected when it
 is needed; a missing one is named in the preview or status bar instead of silently
 dropping the feature.
 
 ```sh
-sudo pacman -S --needed webkitgtk-6.0 poppler-glib \
-                        gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav \
+sudo pacman -S --needed gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav \
                         pandoc libreoffice-fresh git ffmpeg ffmpegthumbnailer poppler \
                         xdg-utils zoxide adwaita-icon-theme
 ```
 
 | Package | What it gives you |
 | --- | --- |
-| `webkitgtk-6.0`, `poppler-glib` | HTML, Markdown, text, CSV and PDF previews (needed to build the default `preview-rich` feature) |
 | `gst-plugins-good`, `-bad`, `-ugly`, `gst-libav` | Codecs for audio and video previews |
 | `pandoc` | Previews of DOCX, ODT, EPUB, RTF, FB2 and text markup formats (reStructuredText, Org, LaTeX, …) |
 | `libreoffice-fresh` | Previews of spreadsheets and presentations (XLSX, XLS, ODS, PPTX, PPT, ODP) |
@@ -72,13 +73,19 @@ sudo pacman -S --needed webkitgtk-6.0 poppler-glib \
 
 ### Building without WebKitGTK and poppler
 
-Without `webkitgtk-6.0` and `poppler-glib`, build with
-`cargo build --release --no-default-features --features gui,git`.
+Without `webkitgtk-6.0` and `poppler-glib` (leave them out of the requirements
+above), install the lean build:
 
-Such a build still previews images, SVG, audio and video. Formats that need the
-rich renderers say so in the preview panel. `cargo xtask install` always builds the
-default features, so a build without them is run from `target/release/` or copied
-into place by hand together with `drake-fsio`.
+```sh
+cargo xtask install --lean          # drake with the features gui,git, plus drake-fsio
+cargo xtask install-daemon --lean   # the same, then the daemon
+```
+
+`--lean` builds `drake` with `--no-default-features --features gui,git`;
+`cargo xtask build --lean` builds it without installing. Such a build still
+previews images, SVG, audio and video. Formats that need the rich renderers
+(HTML, Markdown, text, CSV, PDF and the pandoc and LibreOffice conversions) say
+so in the preview panel.
 
 ## Licence note
 

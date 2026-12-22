@@ -13,7 +13,7 @@ marks, cursor and sort order, so switching keeps your place.
 | --- | --- |
 | Name | The file name |
 | Size | Binary units with one decimal (`4.0 KiB`); an em dash for zero |
-| Modified | `YYYY-MM-DD HH:MM`; an em dash when unknown |
+| Modified | `YYYY-MM-DD HH:MM` in the system time zone (`TZ`, else `/etc/localtime`, read once at start), with daylight saving time as it was on that date; an em dash when unknown |
 | Type | A friendly name (`PNG image`), or the raw content type (`image/png`) with `[columns] raw_types = true` |
 | Info | One line of type-specific detail: item count of a folder, line count of a text file, image dimensions (`1920 × 1080 px`), media duration, PDF page count |
 | Git | The file's Git status in a repository (see below) |

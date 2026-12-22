@@ -24,6 +24,10 @@ usual `tracing` filter syntax; the default is `info`:
 DRAKE_LOG=debug drake --debug ~/some/folder 2> /tmp/drake-debug.log
 ```
 
+Every message the status bar shows is in the log too, under the target
+`drake::status` at the level of its tone (`ERROR`, `WARN` or `INFO`) with the
+window's `window_id`.
+
 When you report a bug, include the build marker from `drake --version` or the window
 title (`v0.1.0 (<commit> · <time>)`). Rebuilding does not replace the installed
 binary: `cargo xtask install` does, so check which `drake` you are running.
@@ -91,6 +95,11 @@ move to the trash into permanent deletion on its own: it stops and offers **Retr
   restart the matching one.
 - Without `XDG_RUNTIME_DIR`, the sockets go under `/tmp/drake/`, and Drake refuses
   that folder if it does not belong to you.
+- The status bar says "draked cannot reach this window: its socket path is N bytes":
+  a Unix socket path holds at most 107 bytes, and the window's socket
+  `$XDG_RUNTIME_DIR/drake/window-<pid>-<token>-<id>.sock` adds about 55 to
+  `XDG_RUNTIME_DIR`. The window works, but `draked` and `drake-mcp` cannot drive
+  it; start Drake with a shorter `XDG_RUNTIME_DIR`.
 
 See [[Adapters]].
 
