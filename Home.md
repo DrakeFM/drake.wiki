@@ -1,4 +1,5 @@
-Drake is a file manager for Linux. A tool for humans. Rust, GTK 4, Wayland.
+Drake is a keyboard-first file manager for Linux, written in Rust and GTK 4 for
+Wayland. A tool for humans. This wiki describes Drake v0.1.
 
 It is named after Frank Drake and the Drake equation: searching vast unknown
 space for something. Its reference for interaction quality is Windows Explorer,
