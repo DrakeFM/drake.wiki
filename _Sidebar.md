@@ -33,6 +33,7 @@
   - [[Mode Protocol|Mode-Protocol]]
   - [[Focus Protocol|Focus-Protocol]]
   - [[Binding Protocol|Binding-Protocol]]
+  - [[Split View and Tab Protocol|Split-View-and-Tab-Protocol]]
   - [[Dialog Keyboard Contract|Dialog-Keyboard-Contract]]
   - [[Popup Substrate|Popup-Substrate]]
 
